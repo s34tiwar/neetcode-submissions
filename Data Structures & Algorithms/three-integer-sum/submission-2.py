@@ -1,0 +1,22 @@
+class Solution:
+    def threeSum(self, nums: List[int]) -> List[List[int]]:
+        nums.sort()
+        res = set()
+        for i in range(len(nums)):
+            # skip the duplicates 
+            if i > 0 and nums[i - 1] == nums[i]:
+                continue
+            # fix one i and search between i + 1 and len(nums)
+            left = i + 1
+            right = len(nums) - 1
+            while left < right:
+                total = nums[i] + nums[left] + nums[right]
+                if total < 0:
+                    left += 1
+                elif total > 0:
+                    right -= 1
+                else:
+                    res.add((nums[i], nums[left], nums[right]))
+                    left += 1
+                    right -= 1
+        return [list(triplet) for triplet in res]
